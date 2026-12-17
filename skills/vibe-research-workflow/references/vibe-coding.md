@@ -10,6 +10,7 @@
 6. Technique 4: Context Management
 7. Technique 5: Error Handling
 8. Technique 6: Git Discipline
+9. Technique 7: Notebook Discipline
 
 ## 1. Core shift: from Coder to Commander
 
@@ -152,3 +153,48 @@ hand-written code. Git discipline catches this.
   not a test.
 - Rollback is cheap; use it when AI-generated changes break
   things. A bad AI commit rarely rewards being salvaged.
+
+## 9. Technique 7: Notebook Discipline
+
+Jupyter notebooks are where research code becomes evidence:
+ablation runs, data analyses, and the plots that end up in the
+paper. Notebooks fail differently from scripts, so they need two
+extra disciplines on top of Techniques 1-6.
+
+### 9.1 Lock intent before writing cells
+
+Before the first cell, classify the notebook and name what "done"
+looks like:
+
+- **Experiment notebook**: exploratory, hypothesis-driven, for the
+  researcher only. Success means the question is answered, even if
+  the notebook stays messy.
+- **Tutorial notebook**: instructional, step-by-step, for other
+  people (group meetings, onboarding, reproducibility appendix).
+  Success means a reader can follow and re-run it.
+
+The two modes have different requirements: experiment notebooks
+tolerate scratch cells and dead ends; tutorial notebooks need
+clean ordering, stated objectives, and no orphaned debugging
+cells. Mixing the two in one notebook is the most common cause of
+a notebook nobody can re-run. If AI proposes a notebook, confirm
+the mode with the user first, then scaffold accordingly (for a
+fresh notebook, generate from a template rather than hand-writing
+notebook JSON, to avoid malformed structure).
+
+### 9.2 One cell, one job, plus an explainer
+
+- Each code cell does exactly one thing: one load, one transform,
+  one plot, one metric. If a cell needs a comment explaining what
+  it does, split it.
+- Put a short markdown cell before each code cell stating its
+  purpose and the expected result ("this cell runs the temperature
+  ablation; expect a table with three rows").
+- Keep outputs small: prefer a printed summary or a single key
+  figure over dumping large tables or long logs.
+- When AI edits an existing notebook, edit targeted cells and keep
+  the cell order; do not let it reorder or regenerate the whole
+  notebook unless the structure itself is the problem.
+- Before treating the notebook as done, run it top-to-bottom (or
+  state explicitly that it was not run and how the user can
+  verify locally). An unrun notebook is a draft, not evidence.

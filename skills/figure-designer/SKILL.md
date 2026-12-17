@@ -83,6 +83,26 @@ Produce a text description of the layout: panel positions, element
 placement, arrows, colour assignments. The goal is that the user
 could draw the first draft from the sketch alone.
 
+Structure the figure brief (which becomes the design prompt for
+whichever tool the user picks) in this fixed order, so intent is
+pinned before composition:
+
+1. **Purpose** -- which section of the paper the figure serves and
+   what argument it must make for the reader.
+2. **Scene/context** -- the setting or system the figure depicts.
+3. **Subject** -- the specific method, module, or result being shown.
+4. **Key details** -- the annotations, highlights, or comparisons
+   that carry the argument.
+5. **Constraints** -- canvas size, palette, font floor, colour-blind
+   safety, honest axis ranges (from Step 6's rule set).
+6. **Output intent** -- export format (vector, PDF/EPS/SVG) and
+   where it lands in the paper.
+
+This ordering matters more for figures than for generic images
+because the figure's job is to carry an argument, not to look good
+on its own; pinning purpose first prevents a technically clean
+figure that argues nothing.
+
 ### Step 4: Labelling and annotation guidance
 
 - Name every visible element concretely (no "Module A", "X", "Y").
@@ -120,6 +140,24 @@ Verify every proposed or existing figure against:
 - No 3D effects, no chartjunk.
 
 Flag every violation with severity.
+
+### Iteration discipline
+
+Once the figure has a first drawn draft, iterate on it with these
+rules rather than redesigning from scratch each time a reviewer or
+the user flags something:
+
+1. **Start clean, then change one thing at a time.** Do not batch
+   several fixes into one edit pass; a single change per pass keeps
+   cause and effect traceable when the next review pass happens.
+2. **Re-state the critical constraints from Step 6 with every
+   change**, even one that looks unrelated to them (e.g. "fix this
+   arrow, keep 8pt floor and colour-blind-safe palette"). Constraints
+   drift silently when they are not restated; this is the same
+   failure mode as a prompt losing its constraints across turns.
+3. **Re-run Step 6's rule audit after each single change**, not just
+   after a batch of changes, so a fix does not quietly introduce a
+   new violation elsewhere in the figure.
 
 ### Step 7: Integrity gate
 
@@ -175,6 +213,7 @@ items they must confirm before submission.
 - Alternatives considered and rejected: <list>
 
 ### 3. Layout sketch
+- Purpose (Step 3 ordering, item 1): <section served, argument made>
 - Canvas: <size>
 - Panels: <list with positions and contents>
 - Arrows and connections: <list>

@@ -110,8 +110,8 @@ For Vibe Figure, see: references/vibe-figure.md.
 For Vibe Writing, see: references/vibe-writing.md.
 
 Each phase has its own core techniques (Plan Mode, Small Steps,
-Clear Requirements for coding; four-step figure workflow; red-line
-rules for writing).
+Clear Requirements, and Notebook Discipline for coding; four-step
+figure workflow; red-line rules for writing).
 
 ### Step 4: Tool selection
 

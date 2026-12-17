@@ -54,6 +54,38 @@ that); it operates at the logical-skeleton layer.
 
 ## Core procedure
 
+### Step 0: Goal quality gate
+
+Before filling the thinking template, confirm the project's goal
+actually clears a quality bar. If the user's inputs (or the paper
+they describe) leave this unanswered, stop and ask; do not fill a
+template on top of an unverified goal.
+
+Answer all four:
+
+1. **What will be true when this paper project is done?** Name the
+   concrete outcome, not an activity ("ship a benchmark showing X"
+   rather than "work on X").
+2. **What proves it?** Name the artifact or evidence that settles
+   the question (a dataset, a result table, an ablation, a
+   reviewer-quotable claim) -- not effort or "further study".
+3. **What threshold defines success?** A number, a comparison
+   against a stated baseline, or a stated coverage/scope bound.
+   "Better than prior work" with no baseline named does not clear
+   this bar.
+4. **What are the scope boundaries, and when should work stop and
+   ask?** State what is explicitly out of scope, and the condition
+   under which the next step needs the user's decision rather than
+   the agent's judgment.
+
+A weak goal ("make progress on the paper", "improve the method")
+must be rewritten into a verifiable outcome before Step 1, using
+the same rewrite pattern: name the outcome, the artifact, and the
+check that confirms it. Skip this step only if the user is not
+actually starting a paper project (e.g. already has a filled
+template and just wants a consistency audit) -- say so and continue
+at Step 1.
+
 ### Step 1: Paper-type positioning
 
 See: references/paper-types.md for the positioning criteria and
@@ -130,36 +162,47 @@ Output format below.
 
 ## Integrity gate
 
-All seven bullets are **[inspection]** class: the LLM verifies each
+All bullets are **[inspection]** class: the LLM verifies each
 directly from the filled template (counting, pattern-matching, or
 comparing cells). No user-side attestation required.
 
 Before returning the filled template:
 
-1. **[inspection]** Paper-type positioning is consistent with the
+1. **[inspection]** Step 0's goal quality gate has been answered:
+   outcome, proving artifact, success threshold, and scope
+   boundaries are all present and concrete, not an activity or an
+   unwritten "improve X".
+2. **[inspection]** Paper-type positioning is consistent with the
    user's actual contribution (Technique paper not shoehorned into
    New Problem framing, or vice versa).
-2. **[inspection]** Limitations are specific and cited-able, not
+3. **[inspection]** Limitations are specific and cited-able, not
    vague.
-3. **[inspection]** Key Idea or Goal is a single sentence a
+4. **[inspection]** Key Idea or Goal is a single sentence a
    reviewer could quote.
-4. **[inspection]** Challenges derive from implementing the Key
+5. **[inspection]** Challenges derive from implementing the Key
    Idea; they are not invented.
-5. **[inspection]** Methodology modules have one-to-one mapping
+6. **[inspection]** Methodology modules have one-to-one mapping
    with challenges.
-6. **[inspection]** Contributions map to methodology modules and
+7. **[inspection]** Contributions map to methodology modules and
    to specific sections.
-7. **[inspection]** All four self-consistency checks pass.
+8. **[inspection]** All four self-consistency checks pass.
 
 If any check fails, mark the skeleton as "needs user attention".
 
 ## Output format
 
-### 1. Paper-type positioning
+### 1. Goal quality gate
+- Outcome when done: <...>
+- Proving artifact/evidence: <...>
+- Success threshold: <...>
+- Scope boundaries and stop-and-ask condition: <...>
+- Gate status: <pass or fail, with the specific gap if fail>
+
+### 2. Paper-type positioning
 - Type: <Technique Paper or New Problem/Setting Paper>
 - Rationale: <one sentence>
 
-### 2. Thinking template
+### 3. Thinking template
 
 | Stage | Your content |
 |---|---|
@@ -179,17 +222,17 @@ If any check fails, mark the skeleton as "needs user attention".
 | Contribution 2 | ... (Section <Y>) |
 | Contribution 3 | ... (Section <Z>) |
 
-### 3. Self-consistency checks
+### 4. Self-consistency checks
 - Check 1 Limitations -> Key Idea: <pass or fail>
 - Check 2 Key Idea -> Challenges: <pass or fail>
 - Check 3 Challenges -> Methodology: <pass or fail>
 - Check 4 Methodology -> Contributions: <pass or fail>
 
-### 4. Severity summary
+### 5. Severity summary
 - <n> CRITICAL, <m> MAJOR, <k> MINOR.
 - Top three fixes first: ...
 
-### 5. Next suggested skill
+### 6. Next suggested skill
 - If all checks pass: `intro-drafter` to produce the Introduction
   paragraph outline.
 - If checks fail: address the flagged chain breaks first.
